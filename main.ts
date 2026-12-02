@@ -8,8 +8,11 @@ const LINE =
   "Tidak: di Stasiun Luar Angkasa air kencing didaur ulang jadi air minum, jadi jangan protes kalau air keranmu bau kaporit.";
 
 // Gate: the entry must be 1 to 140 characters, not only white space.
-if (LINE.length < 1 || LINE.length > 140 || LINE.trim().length === 0) {
-  throw new Error(`answer line is ${LINE.length} characters, must be 1-140`);
+// Count Unicode code points (not UTF-16 units), and require a single line,
+// so the guard matches the gate's character count even for non-ASCII text.
+const CHARS = [...LINE].length;
+if (CHARS < 1 || CHARS > 140 || LINE.trim().length === 0 || LINE.includes("\n")) {
+  throw new Error(`answer line is ${CHARS} characters, must be 1-140, one line`);
 }
 
 mkdirSync("/output", { recursive: true });
